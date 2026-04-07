@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mbali, I'm Truly Sorry | One Last Chance</title>
+    <!-- Google Fonts for elegance -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a0b2e 0%, #2e1a47 40%, #3c1e5e 100%);
+            font-family: 'Inter', sans-serif;
+            color: #f3eaff;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        /* main container */
+        .apology-card {
+            max-width: 750px;
+            margin: 2rem auto;
+            background: rgba(46, 26, 71, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 2rem 2rem 2.8rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(187, 134, 252, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(200, 150, 255, 0.3);
+        }
+
+        /* different purple shades used in text, borders, accents */
+        .heart-icon {
+            text-align: center;
+            font-size: 3.8rem;
+            color: #e5b8ff;
+            text-shadow: 0 0 8px #b77eff;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.7rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f0d6ff, #cdadff, #b280f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            word-break: keep-all;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #d9b8ff;
+            border-bottom: 2px dashed #8b5cf6;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 1.5rem;
+            padding-bottom: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .message-box {
+            background: #2d1a48cc;
+            padding: 1.5rem;
+            border-radius: 2rem;
+            margin: 1.8rem 0;
+            border-left: 8px solid #a855f7;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .apology-text {
+            font-size: 1.2rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #f2e5ff;
+        }
+
+        .apology-text p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            color: #e2b6ff;
+            font-weight: 600;
+            background: linear-gradient(120deg, #6c2e9e20, #a855f730);
+            padding: 0.1rem 0.3rem;
+            border-radius: 12px;
+        }
+
+        .promise-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .promise-card {
+            background: #3e2362;
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+            padding: 1rem 0.8rem;
+            border-radius: 1.5rem;
+            transition: transform 0.2s ease, background 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+            border: 1px solid #b77eff55;
+        }
+
+        .promise-card i {
+            font-size: 2rem;
+            color: #cb9eff;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .promise-card span {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #f1e2ff;
+        }
+
+        .promise-card:hover {
+            transform: translateY(-5px);
+            background: #5a3a7c;
+            border-color: #d9adff;
+        }
+
+        .last-chance-section {
+            text-align: center;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.9rem 1.9rem;
+            border: none;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+            background: #2e1a47;
+            color: #ecdfff;
+            border: 1px solid #b47cf0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #9b59f0, #c084fc);
+            color: #170229;
+            border: none;
+            font-weight: 700;
+            box-shadow: 0 8px 18px #6b21a550;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(95deg, #b270fc, #d9a6ff);
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px #8b5cf680;
+            color: #1f0936;
+        }
+
+        .btn-secondary {
+            background: #46276ecc;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover {
+            background: #5c3a84;
+            transform: translateY(-2px);
+            border-color: #e2b6ff;
+        }
+
+        .response-message {
+            margin-top: 2rem;
+            background: #201335b3;
+            border-radius: 2rem;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid #ab7df0;
+        }
+
+        .response-message i {
+            margin-right: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            color: #c7aeff;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 1rem;
+            }
+            .apology-card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .apology-text {
+                font-size: 1rem;
+            }
+            .btn {
+                padding: 0.7rem 1.4rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="apology-card">
+    <div class="heart-icon">
+        <i class="fas fa-heart-broken"></i> <i class="fas fa-heart" style="color:#e5b8ff; margin-left: 8px;"></i>
+    </div>
+
+    <h1>For You, Mbali</h1>
+    <div style="text-align: center;">
+        <div class="subhead">a letter from a heart that truly regrets &nbsp;✦</div>
+    </div>
+
+    <div class="message-box">
+        <div class="apology-text">
+            <p>💜 My dearest <span class="highlight">Mbali</span>,</p>
+            <p>I’ve been lost in my own thoughts, replaying every moment where I fell short. The last thing I ever wanted was to hurt you or make you feel less than the incredible woman you are. You deserve the universe, not a single tear. And I know my actions spoke louder than my words — in the worst way.</p>
+            <p>I am deeply, truly sorry. I take full responsibility for my mistakes. Without you, the colors in my world feel muted. But with you, even the darkest purple fades into a beautiful dawn. <i class="fas fa-feather-alt"></i></p>
+            <p>I'm asking from the bottom of my heart: <strong>give me one last chance</strong>. Not just to prove I can change, but to dedicate every sunrise to making you the <span class="highlight">happiest girl in the world</span>. You deserve endless laughter, loyalty, and the kind of love that feels like home. Let me be that for you.</p>
+        </div>
+    </div>
+
+    <!-- promises in purple shades -->
+    <div class="promise-grid">
+        <div class="promise-card">
+            <i class="fas fa-hand-holding-heart"></i>
+            <span>honesty & respect</span>
+        </div>
+        <div class="promise-card">
+            <i class="fas fa-smile-wink"></i>
+            <span>daily joy & surprises</span>
+        </div>
+        <div class="promise-card">
+            <i class="fas fa-head-side-heart"></i>
+            <span>listen & understand</span>
+        </div>
+        <div class="promise-card">
+            <i class="fas fa-feather-alt"></i>
+            <span>grow together</span>
+        </div>
+    </div>
+
+    <div class="last-chance-section">
+        <p style="font-size: 1.15rem; font-weight: 500; margin-bottom: 0.6rem;">
+            <i class="fas fa-star-of-life" style="color: #cf9eff;"></i>  Mbali, will you give me one last chance?  <i class="fas fa-star-of-life" style="color: #cf9eff;"></i>
+        </p>
+        <div class="button-group">
+            <button class="btn btn-primary" id="yesBtn"><i class="fas fa-check-circle"></i> Yes, one last chance</button>
+            <button class="btn btn-secondary" id="noBtn"><i class="fas fa-heart-broken"></i> I need time</button>
+        </div>
+        <!-- response message area -->
+        <div id="responseContainer" class="response-message" style="display: none;">
+            <!-- dynamic message appears here -->
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-moon"></i> every shade of purple whispers your name, Mbali. <i class="fas fa-moon"></i>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        const yesButton = document.getElementById('yesBtn');
+        const noButton = document.getElementById('noBtn');
+        const responseDiv = document.getElementById('responseContainer');
+        
+        // helper to show message with icon and style
+        function showResponseMessage(isPositive, customMessage = null) {
+            responseDiv.style.display = 'block';
+            responseDiv.style.opacity = '0';
+            responseDiv.style.transform = 'translateY(8px)';
+            
+            if (isPositive) {
+                // Mbali gives one last chance - happy, hopeful message
+                const messageHtml = `
+                    <i class="fas fa-heart" style="color:#f3a6ff; font-size: 1.4rem;"></i> 
+                    <strong style="font-size:1.05rem;">Thank you, Mbali! 🌸</strong><br>
+                    You just made my world bright again. I promise you won't regret this — I'll spend every day showing you how much you mean to me. You will be the happiest girl, I swear on every purple sky. 💜✨
+                    <div style="margin-top: 10px;"><i class="fas fa-spa"></i> I love you, Mbali.</div>
+                `;
+                responseDiv.innerHTML = messageHtml;
+                responseDiv.style.background = "linear-gradient(135deg, #311e56, #482576)";
+                responseDiv.style.borderLeft = "6px solid #e2adff";
+                responseDiv.style.color = "#f5eaff";
+                // also add a floating heart effect? optional but nice
+                createFloatingHearts();
+            } else {
+                // Mbali needs time — gentle, respectful apology + still ask for reconsideration later
+                const messageHtml = `
+                    <i class="fas fa-clock" style="color:#e0b0ff;"></i> 
+                    <strong>I understand, Mbali.</strong><br>
+                    I respect your space and your feelings more than anything. I'll be here, working on myself, waiting patiently. Whenever you're ready, my heart stays open — no pressure, just hope. Take all the time you need. And when you look up at the purple twilight, know I'll be thinking of you. 💜
+                    <div style="margin-top: 8px;"><i class="fas fa-dove"></i> Sincerely yours.</div>
+                `;
+                responseDiv.innerHTML = messageHtml;
+                responseDiv.style.background = "#2a1943cc";
+                responseDiv.style.borderLeft = "6px solid #9a6bcb";
+                responseDiv.style.color = "#eeddff";
+            }
+            
+            // animate appearance
+            responseDiv.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+            setTimeout(() => {
+                responseDiv.style.opacity = '1';
+                responseDiv.style.transform = 'translateY(0)';
+            }, 10);
+            
+            // optional: disable buttons briefly to avoid double spam? but allow, but we don't disable fully.
+            // but for better UX, we can keep them active, but change slightly text feedback
+            // scroll into view softly
+            responseDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // extra floating hearts for the 'yes' moment
+        function createFloatingHearts() {
+            const bodyEl = document.body;
+            for(let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.position = 'fixed';
+                heart.style.bottom = '-20px';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.color = `hsl(${270 + Math.random() * 40}, 80%, 70%)`;
+                heart.style.fontSize = (Math.random() * 24 + 14) + 'px';
+                heart.style.zIndex = '9999';
+                heart.style.pointerEvents = 'none';
+                heart.style.opacity = '0.8';
+                heart.style.filter = 'drop-shadow(0 0 4px #c58aff)';
+                heart.style.transition = 'transform 0.1s linear';
+                document.body.appendChild(heart);
+                
+                let pos = 0;
+                let opacity = 0.9;
+                const duration = Math.random() * 2000 + 2000;
+                const startTime = performance.now();
+                
+                function animateHeart(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(1, elapsed / duration);
+                    const yOffset = progress * (window.innerHeight + 100);
+                    heart.style.transform = `translateY(-${yOffset}px) rotate(${progress * 15}deg)`;
+                    heart.style.opacity = opacity * (1 - progress * 0.8);
+                    if (progress < 1) {
+                        requestAnimationFrame(animateHeart);
+                    } else {
+                        if(heart && heart.remove) heart.remove();
+                    }
+                }
+                requestAnimationFrame(animateHeart);
+                
+                setTimeout(() => {
+                    if(heart && heart.remove) heart.remove();
+                }, duration + 200);
+            }
+        }
+        
+        // Event handling with sweet respectful interactions
+        yesButton.addEventListener('click', () => {
+            // Positive response: one last chance given.
+            showResponseMessage(true);
+            // Also add a subtle ripple effect on button click (optional)
+            yesButton.style.transform = 'scale(0.98)';
+            setTimeout(() => { if(yesButton) yesButton.style.transform = ''; }, 150);
+            // create little confetti feeling?
+            createConfettiSparkles();
+        });
+        
+        noButton.addEventListener('click', () => {
+            showResponseMessage(false);
+            noButton.style.transform = 'scale(0.96)';
+            setTimeout(() => { if(noButton) noButton.style.transform = ''; }, 150);
+            // Send a gentle heart vibration? Not necessary but respectful.
+            const sadSound = new Audio? false : null; // no actual sound to avoid intrusion
+            // Add a small purple teardrop effect? just for empathy
+            createTearDrops();
+        });
+        
+        function createConfettiSparkles() {
+            for(let i=0;i<40;i++) {
+                const spark = document.createElement('div');
+                spark.style.position = 'fixed';
+                spark.style.width = '8px';
+                spark.style.height = '8px';
+                spark.style.backgroundColor = `hsl(${270 + Math.random() * 50}, 80%, 70%)`;
+                spark.style.borderRadius = '50%';
+                spark.style.top = '50%';
+                spark.style.left = '50%';
+                spark.style.pointerEvents = 'none';
+                spark.style.zIndex = '10000';
+                spark.style.opacity = '0.9';
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 3 + Math.random() * 7;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity - 2;
+                let x = window.innerWidth / 2;
+                let y = window.innerHeight / 2;
+                spark.style.transform = `translate(${x}px, ${y}px)`;
+                document.body.appendChild(spark);
+                let life = 1;
+                let gravity = 0.2;
+                let vxCur = vx, vyCur = vy;
+                function animateSpark() {
+                    if (!spark || !spark.parentNode) return;
+                    x += vxCur;
+                    y += vyCur;
+                    vyCur += gravity;
+                    life -= 0.02;
+                    spark.style.transform = `translate(${x}px, ${y}px)`;
+                    spark.style.opacity = life;
+                    if (life <= 0 || y > window.innerHeight + 100) {
+                        if(spark && spark.remove) spark.remove();
+                        return;
+                    }
+                    requestAnimationFrame(animateSpark);
+                }
+                requestAnimationFrame(animateSpark);
+                setTimeout(() => {
+                    if(spark && spark.remove) spark.remove();
+                }, 1800);
+            }
+        }
+        
+        function createTearDrops() {
+            // tiny purple droplets effect – compassionate
+            for(let i=0;i<12;i++) {
+                const tear = document.createElement('div');
+                tear.innerHTML = '<i class="fas fa-tint"></i>';
+                tear.style.position = 'fixed';
+                tear.style.fontSize = (Math.random() * 18 + 12) + 'px';
+                tear.style.color = '#b87eff';
+                tear.style.left = Math.random() * window.innerWidth + 'px';
+                tear.style.top = '-30px';
+                tear.style.opacity = '0.6';
+                tear.style.pointerEvents = 'none';
+                tear.style.zIndex = '9998';
+                document.body.appendChild(tear);
+                let yPos = -30;
+                let opacity = 0.7;
+                function fall() {
+                    if (!tear || !tear.parentNode) return;
+                    yPos += 4;
+                    opacity -= 0.008;
+                    tear.style.top = yPos + 'px';
+                    tear.style.opacity = opacity;
+                    if (yPos > window.innerHeight + 50 || opacity <= 0) {
+                        if(tear && tear.remove) tear.remove();
+                        return;
+                    }
+                    requestAnimationFrame(fall);
+                }
+                requestAnimationFrame(fall);
+                setTimeout(() => {
+                    if(tear && tear.remove) tear.remove();
+                }, 2500);
+            }
+        }
+        
+        // Add gentle initial hidden response? maybe not, but we keep clean.
+        // Also, we can add an extra decorative background element with dynamic purple hues
+        const createMovingPurpleGlow = () => {
+            const glowDiv = document.createElement('div');
+            glowDiv.style.position = 'fixed';
+            glowDiv.style.bottom = '10px';
+            glowDiv.style.right = '10px';
+            glowDiv.style.width = '150px';
+            glowDiv.style.height = '150px';
+            glowDiv.style.background = 'radial-gradient(circle, #b47cf080, transparent)';
+            glowDiv.style.borderRadius = '50%';
+            glowDiv.style.filter = 'blur(35px)';
+            glowDiv.style.zIndex = '-1';
+            glowDiv.style.pointerEvents = 'none';
+            document.body.appendChild(glowDiv);
+        };
+        createMovingPurpleGlow();
+        
+        // Also add a little interactive note: hover on promises change subtle shadow
+        const promises = document.querySelectorAll('.promise-card');
+        promises.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.boxShadow = '0 0 12px #b77eff';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.boxShadow = '0 5px 12px rgba(0,0,0,0.2)';
+            });
+        });
+        
+        // Bonus: if user clicks anywhere in the message-box a small loving whisper? (not necessary)
+        console.log("💜 Mbali, this page was made with all shades of purple for you.");
+        
+        // preload gentle floating hearts background? not needed.
+        // for accessibility, let's set aria labels.
+        yesButton.setAttribute('aria-label', 'Accept apology and give one last chance to Mbali');
+        noButton.setAttribute('aria-label', 'Respectfully decline or ask for time');
+    })();
+</script>
+</body>
+</html>
